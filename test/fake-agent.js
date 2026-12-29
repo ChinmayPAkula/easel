@@ -23,8 +23,8 @@ export function createFakeAgent({ imageUrl = "https://example.com/a.png", photoU
     } else if (has(run, "just text")) finish("completed", [say("Hello! Tell me about your product.")]);
     else if (!run.approved) {
       phase = "waiting_for_input";
-      const price = has(run, "expensive") ? "$0.134" : has(run, "edit") ? "$0.049" : "$0.003";
-      pending = [{ id: `ask${run.id}`, type: "fal.input_request", kind: "approval", prompt: `Approve generation estimated at ${price}?`, target: { item_id: has(run, "no name") ? "other" : op.id } }];
+      const price = has(run, "expensive") || (has(run, "4k") && !has(run, "2k at most")) ? "$0.134" : has(run, "edit") ? "$0.049" : "$0.003";
+      pending = [{ id: `ask${run.id}`, type: "fal.input_request", kind: "approval", prompt: has(run, "no estimate") ? "Approve generation?" : `Approve generation estimated at ${price}?`, target: { item_id: has(run, "no name") ? "other" : op.id } }];
       output = [op, waitText, ...pending];
     } else if (run.step < 5) output = [{ ...op, status: "in_progress" }, waitText];
     else if (has(run, "run fails")) finish("failed", [op], { code: "x", message: "The model stopped unexpectedly." });

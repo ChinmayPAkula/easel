@@ -21,7 +21,7 @@ export async function checkRun(agent, id) {
   }
 
   for (const request of response.pending_inputs.filter((p) => p.kind === "approval")) {
-    estimateUsd = Number(request.prompt?.match(/\$(\d+(?:\.\d+)?)/)?.[1]) || undefined;
+    estimateUsd = readPrice(request.prompt);
     if (!mayRun(response, request, estimateUsd)) {
       return toView(await agent.responses.cancel(id, QUICK), { blocked: true });
     }
@@ -46,7 +46,14 @@ function approve(agent, id, requestId) {
   );
 }
 
-function mayRun(response, request, estimateUsd = 0) {
+// "Approve generation estimated at $0.003?" -> 0.003, or undefined if there is no price.
+function readPrice(text) {
+  const price = text?.match(/\$(\d[\d,]*(?:\.\d+)?)/)?.[1];
+  return price && Number(price.replaceAll(",", ""));
+}
+
+function mayRun(response, request, estimateUsd) {
+  if (estimateUsd === undefined) return false; // never approve a cost we cannot read
   // The approval points at an operation, and that operation's name is the model.
   const run = response.output.find((o) => o.type === "fal.operation" && o.id === request.target.item_id);
   const runCount = response.output.filter((o) => o.type === "fal.operation" && o.kind === "generation").length;

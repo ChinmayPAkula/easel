@@ -65,7 +65,7 @@ test("approves an edit on Nano Banana", async () => {
   assert.equal(view.images[0].model, "google/nano-banana-2.1/edit");
 });
 
-for (const prompt of ["wrong model", "expensive", "expensive edit", "no name"]) {
+for (const prompt of ["wrong model", "expensive", "expensive edit", "no name", "no estimate"]) {
   test(`never approves: ${prompt}`, async () => {
     const { approved, cancelled } = fake.log;
     const view = await runToEnd(prompt);
@@ -142,6 +142,24 @@ test("bad photos and other people's links are refused", async () => {
   for (const photo of [{ url }, { url, signature: "x" }, { url: "https://evil.example/a.jpg", signature: "x" }, "x"]) {
     assert.equal((await api("/api/messages", { prompt: "a mug", key: "photo-key", photo })).status, 400);
   }
+});
+
+test("a 4K request is told the budget, so it is made at 2K instead of blocked", async () => {
+  assert.equal((await runToEnd("a 4K photo of a mug")).state, "completed");
+  assert.match(fake.log.requests.at(-1).input, /budget is \$0\.10 per image/);
+  await runToEnd("a mug");
+  assert.equal(fake.log.requests.at(-1).input, "a mug");
+});
+
+test("changes and complicated scenes use Nano Banana", async () => {
+  const nano = "google/nano-banana-2.1";
+  for (const prompt of ["three candles on a shelf", "a mug next to a teapot", "a collage of my soaps", "a woman wearing gold earrings", "soap ".repeat(41)]) {
+    assert.equal(pickModel(prompt), nano, prompt);
+  }
+  const first = await runToEnd("a mug");
+  assert.equal(first.images[0].model, "fal-ai/flux/schnell");
+  await runToEnd("make it red", { conversationId: first.conversationId });
+  assert.equal(fake.log.requests.at(-1).fal.generation_settings_overrides.preferredModels["text-to-image"], nano);
 });
 
 test("words in the image use Nano Banana, plain photos use the cheap model", () => {

@@ -6,6 +6,7 @@ import { sendMessage, getResponse, cancelResponse, logOut } from "./api.js";
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const shown = new Map(); // turn key -> { json, node }, so unchanged cards are not rebuilt
+const isTouch = matchMedia("(hover: none) and (pointer: coarse)").matches; // phones and tablets
 let chat = loadChat();
 
 function loadChat() {
@@ -26,11 +27,19 @@ const isWorking = (turn) => turn && !turn.problem && (!turn.view || turn.view.st
 // While fal waits for an answer or we lost contact, a new message would collide with the old one.
 const isOpen = (turn) => isWorking(turn) || turn?.view?.state === "question" || Boolean(turn && canReconnect(turn));
 
+// Older phone browsers cannot grow the text box with CSS alone.
+function fitPrompt() {
+  if (CSS.supports("field-sizing", "content")) return;
+  $("prompt").style.height = "auto";
+  $("prompt").style.height = `${$("prompt").scrollHeight}px`;
+}
+
 function draw() {
   const empty = chat.turns.length === 0;
   $("welcome").hidden = !empty;
   $("prompt").placeholder = hasPhoto() ? PHOTO.placeholder : empty ? COPY.placeholder : COPY.followUp;
   document.querySelector("#composer [type=submit]").disabled = isOpen(chat.turns.at(-1)) || isPhotoBusy();
+  fitPrompt();
   for (const [key, card] of shown) {
     if (!chat.turns.some((t) => t.key === key)) { card.node.remove(); shown.delete(key); }
   }
@@ -51,8 +60,10 @@ function send(text, photo) {
   const turn = { key: crypto.randomUUID(), prompt, photo, conversationId: chat.conversationId, id: null, view: null, problem: null };
   chat.turns.push(turn);
   $("prompt").value = "";
+  if (isTouch) $("prompt").blur(); // closes the keyboard, so the progress can be seen
   update();
-  shown.get(turn.key).node.scrollIntoView({ block: "end" });
+  // 0 is the very bottom, because the list scrolls in reverse. It then stays there as cards grow.
+  document.querySelector("main").scrollTop = 0;
   follow(turn);
 }
 
@@ -106,6 +117,7 @@ $("composer").addEventListener("submit", (event) => { event.preventDefault(); se
 $("prompt").addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send($("prompt").value); }
 });
+$("prompt").addEventListener("input", fitPrompt);
 // Do not pay for work nobody will see.
 async function stopOpenWork() {
   const last = chat.turns.at(-1);
@@ -118,7 +130,7 @@ function clearChat() {
   update();
 }
 
-$("new-chat").addEventListener("click", () => { stopOpenWork(); clearChat(); $("prompt").focus(); });
+$("new-chat").addEventListener("click", () => { stopOpenWork(); clearChat(); if (!isTouch) $("prompt").focus(); }); // on a phone, focus would open the keyboard over the examples
 $("log-out").addEventListener("click", async () => {
   try {
     await stopOpenWork(); // first, because it needs the login

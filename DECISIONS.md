@@ -23,7 +23,7 @@
   - 26 Dec: Phase 1 (1.5h), chat page, progress, image cards, follow-ups (4h)
   - 27 Dec: errors and question replies (2h), login and deploy (1.5h), editing (2h limit)
   - 28 Dec: test and fix (3h), demo video (1h), code walkthrough (1.5h)
-  - 29-31 Dec: buffer. Nothing that needs the key, which expires on the 29th.
+  - 29-31 Dec: buffer. Nothing that needs the key, which expires on the 31st (corrected 28 Dec).
 - **My reason:** agreed with the plan; 8 hours a day was not realistic.
 - **Cut rule:** if editing does not work within 2 hours, it moves to `V2.md`.
 
@@ -47,9 +47,13 @@ Claude picked these so building could continue, except where marked as approved 
 ## D11 Models and cost
 - **New images (changed 28 Dec):** flux/schnell for plain photos, Nano Banana 2.1 when the image needs words. Chinmayy's rule: optimise cost, but not at the price of mediocre results.
 - **Evidence:** the same poster prompt on both. Schnell ($0.003, 19s) garbled a line and repeated itself. Nano Banana 2.1 ($0.067 at 2K, 51s) got every word right.
-- **How it chooses:** a word check in `src/agent.js` (poster, offer, %, quoted text and so on). It can guess wrong on unusual requests.
+- **Rule (Chinmayy, 28 Dec):** Nano Banana for any image with words, any change to an image, and anything complicated. Schnell only for simple new photos.
+- **How it chooses:** a word check in `src/agent.js` (poster, offer, %, quoted text, exact counts, positions, collages, prompts over 40 words). Follow-ups and uploaded photos count as changes. It can guess wrong on unusual requests.
+- **Key allows six models:** flux/schnell, flux/dev, Nano Banana 2.1, GPT Image 2, and the edit versions of the last two. We approve only schnell and the two Nano Banana ones.
 - **Edits (approved by Chinmayy, 26 Dec):** google/nano-banana-2.1/edit, about $0.049 each. GPT Image 2 edit costs $0.15-0.22 at its default quality, so it stays blocked. Compared on price only, not on edit quality.
 - **Enforcement:** fal pauses before each run; the server checks the model name and cancels anything else.
+- **No price, no run (28 Dec):** if fal gives no readable price, the server cancels. Before, it counted as $0.
+- **4K requests (28 Dec):** they cost about $0.14, so the server adds the budget to the message and fal makes 2K (about $0.067) instead. Checked against real fal estimates.
 - **Caps:** $0.10 per run (raised from $0.08 on 28 Dec, approved by Chinmayy, because posters cost about $0.067), 3 runs per message, 100 messages a day for the whole app (resets on restart).
 
 ## D13 Empty state

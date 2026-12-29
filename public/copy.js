@@ -13,7 +13,7 @@ export const COPY = {
 };
 
 export const PHOTO = {
-  placeholder: "What should we do with this photo?",
+  placeholder: "What should change?",
   yours: "Your photo",
   uploading: "Uploading your photo…",
   ready: "Ready to send",
@@ -34,7 +34,7 @@ export const PROGRESS = {
   queued: ["Waiting for a free spot…", "Your request is in line"],
   approving: ["Starting your image…", "Getting things ready"],
   running: ["Making your image…", "Photos take about 20 seconds, posters up to a minute"],
-  updating: ["Updating your image", "Edits take about 30 seconds"],
+  updating: ["Updating your image…", "Edits take about 30 seconds"],
   cancelling: ["Stopping…", "This takes a moment"],
 };
 
@@ -45,7 +45,7 @@ export const STATES = {
   incomplete: { tone: "warning", title: "This image may be incomplete", text: "Check it before you post it.", action: "again", label: "Try again" },
   partial: { tone: "warning", title: "Not every image was made", text: "The one above is ready to use." },
   empty: { tone: "info", title: "No image this time", text: "Your request finished without making one.", action: "rewrite", label: "Edit my request" },
-  cancelled: { tone: "info", title: "You stopped this one.", text: "You can start it again when you like.", action: "again", label: "Start again", quiet: true },
+  cancelled: { tone: "info", title: "You stopped this one", text: "You can start it again when you like.", action: "again", label: "Start again", quiet: true },
   question: { tone: "info", title: "A quick question", text: "", action: "rewrite", label: "Add it to my request" },
 };
 

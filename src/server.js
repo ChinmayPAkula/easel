@@ -9,8 +9,9 @@ if (!id || !password || password.length < 10) {
 }
 
 const port = process.env.PORT ?? 3000;
-// Only this computer can connect, until we deploy.
-createApp(getFal, { id, password }).listen(port, "127.0.0.1", (error) => {
+// On your own computer, only you can connect. Render sets RENDER, and must reach the app from outside.
+const host = process.env.RENDER ? "0.0.0.0" : "127.0.0.1";
+createApp(getFal, { id, password }).listen(port, host, (error) => {
   if (error) throw error;
   console.log(`Server on http://localhost:${port}`);
 });

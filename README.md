@@ -98,15 +98,15 @@ browser  ->  our server  ->  fal agent  ->  image model
 
 | Used for | Model | fal's estimate |
 |---|---|---|
-| Plain photos | `fal-ai/flux/schnell` | about $0.003 |
-| Images with words, such as posters | `google/nano-banana-2.1` | about $0.067 |
-| Changing an image or photo | `google/nano-banana-2.1/edit` | about $0.049 |
+| Simple new photos | `fal-ai/flux/schnell` | about $0.003 |
+| Images with words, or complicated scenes | `google/nano-banana-2.1` | about $0.067 |
+| Changing an image or photo | `google/nano-banana-2.1/edit` | about $0.049 to $0.069 |
 
-Limits: $0.10 per image, 3 images per message, 100 messages a day for the whole app.
+Limits: $0.10 per image (no readable price means no image), 3 images per message, 100 messages a day for the whole app.
 
 ## Known limits
 
-- The app picks the model from words in the request ("poster", "sale", "20%"), so an unusual request can get the wrong one.
+- The app picks the model from words in the request ("poster", "20%", "three", "next to"), so an unusual request can get the wrong one.
 - fal's image links are public to anyone who has them. Uploaded photos are set to delete after 7 days.
 - The chat is saved in one browser and is cleared when you log out.
 - The daily limit resets if the server restarts.
