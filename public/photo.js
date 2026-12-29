@@ -31,7 +31,7 @@ export function restorePhoto(link) {
   draw();
 }
 
-async function choose(file) {
+export async function choosePhoto(file) {
   if (!file) return;
   clearPhoto();
   if (file.size > MAX_MB * 1024 * 1024) return draw(PHOTO.large);
@@ -92,7 +92,7 @@ function draw(error) {
 export function setUpPhotos(onChange) {
   changed = onChange;
   $("attach").addEventListener("click", () => $("photo-file").click());
-  $("photo-file").addEventListener("change", (event) => choose(event.target.files[0]));
+  $("photo-file").addEventListener("change", (event) => choosePhoto(event.target.files[0]));
   $("photo-remove").addEventListener("click", clearPhoto);
   $("photo-retry").addEventListener("click", () => upload(photo));
 }

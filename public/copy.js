@@ -22,6 +22,22 @@ export const PHOTO = {
   large: ["That photo is too large", "Choose one under 20 MB."],
 };
 
+export const CAMERA = {
+  name: "Camera photo.jpg",
+  starting: "Starting the camera…",
+  live: "Keep your product inside the frame",
+  taken: "Is it sharp and well lit?",
+  failed: "The camera couldn’t start. Allow camera access in your browser settings, or choose a photo instead.",
+};
+
+export const CHATS = {
+  title: "Your chats",
+  note: "Saved on this device. Logging out removes them.",
+  empty: "Your chats will appear here once you make something.",
+  remove: "Delete this chat? This can’t be undone.",
+  logOut: "Log out? Your saved chats will be removed from this device.",
+};
+
 export const MODEL_NAMES = {
   "fal-ai/flux/schnell": "FLUX schnell",
   "google/nano-banana-2.1": "Nano Banana 2.1",

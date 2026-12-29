@@ -13,12 +13,15 @@
   <!-- Icons, reused by name from here and from cards.js -->
   <svg hidden>
     <symbol id="icon-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 4 4 2-2 4 4"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5h6l1.5 3H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="icon-chats" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
     <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
     <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
     <symbol id="icon-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
   </svg>
 
   <header>
+    <button id="open-chats" class="plain square" type="button" aria-label="Your chats"><svg class="icon" aria-hidden="true"><use href="#icon-chats"/></svg></button>
     <div class="brand"><img src="/logo.svg" width="28" height="28" alt=""><span>Easel</span></div>
     <div class="header-actions">
       <button id="new-chat" class="secondary" type="button">New chat</button>
@@ -50,12 +53,38 @@
       </div>
       <div class="composer-row">
         <button id="attach" class="square" type="button" aria-label="Attach a photo"><svg class="icon" aria-hidden="true"><use href="#icon-photo"/></svg></button>
+        <button id="open-camera" class="square" type="button" aria-label="Take a photo"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg></button>
         <input id="photo-file" type="file" accept="image/*" hidden>
         <textarea id="prompt" rows="1" enterkeyhint="send" maxlength="2000" aria-label="Describe your poster or photo"></textarea>
         <button class="primary" type="submit">Create</button>
       </div>
     </form>
   </footer>
+
+  <dialog id="chats" aria-labelledby="chats-title">
+    <div class="dialog-top">
+      <h2 id="chats-title"></h2>
+      <button id="chats-close" class="plain square" type="button" aria-label="Close">×</button>
+    </div>
+    <p id="chats-note"></p>
+    <ul id="chat-list"></ul>
+  </dialog>
+
+  <dialog id="camera" aria-label="Take a photo">
+    <button id="camera-close" class="square" type="button" aria-label="Close camera">×</button>
+    <div class="camera-view">
+      <video id="camera-video" playsinline muted></video>
+      <img id="camera-photo" alt="The photo you just took" hidden>
+      <div id="camera-frame" aria-hidden="true" hidden></div>
+    </div>
+    <p id="camera-hint" role="status"></p>
+    <div class="camera-actions">
+      <button id="camera-shutter" type="button" aria-label="Take the photo"></button>
+      <button id="camera-retake" class="secondary" type="button" hidden>Retake</button>
+      <button id="camera-use" class="primary" type="button" hidden>Use photo</button>
+      <button id="camera-choose" class="secondary" type="button" hidden>Choose a photo instead</button>
+    </div>
+  </dialog>
   <script type="module" src="/main.js"></script>
 </body>
 </html>

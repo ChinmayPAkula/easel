@@ -73,3 +73,11 @@ Claude picked these so building could continue, except where marked as approved 
 - **Privacy:** the browser redraws the photo first, which removes GPS data. fal's links can be opened by anyone who has them.
 - **Gave up:** photos in old chats disappear after 7 days.
 - **Not yet proven:** that an AGENT key may upload to fal storage. Needs a real test once the account is unlocked.
+
+# Camera mode and saved chats (30 Dec 2026)
+- **Choice:** both moved from version 2 to version 1, asked for by Chinmayy. This replaces "no history list" in D3. Claude picked the details below.
+- **Chats stay in the browser:** no database to run, and everyone shares one login, so a list on the server would show every reviewer's chats to everyone.
+- **Logging out removes them:** same privacy rule as before, now with a warning first.
+- **Switching chats does not stop the work:** the image is now saved for later, so it is no longer "work nobody will see". Deleting a chat does stop it.
+- **Camera:** the frame is only a guide; the whole picture is kept. If the camera is blocked, the user can choose a photo instead.
+- **Gave up:** seeing the same chats on a phone and a laptop.

@@ -1,5 +1,7 @@
-import { COPY, PHOTO } from "./copy.js";
-import { setUpPhotos, takePhoto, clearPhoto, restorePhoto, isPhotoBusy, hasPhoto } from "./photo.js";
+import { COPY, PHOTO, CHATS } from "./copy.js";
+import { setUpPhotos, choosePhoto, takePhoto, clearPhoto, restorePhoto, isPhotoBusy, hasPhoto } from "./photo.js";
+import { setUpCamera } from "./camera.js";
+import { newChat, loadChats, saveChat, removeChat, removeAllChats, getOpenId, setOpenId } from "./chats.js";
 import { el, renderTurn, canReconnect } from "./cards.js";
 import { sendMessage, getResponse, cancelResponse, logOut } from "./api.js";
 
@@ -7,19 +9,13 @@ const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const shown = new Map(); // turn key -> { json, node }, so unchanged cards are not rebuilt
 const isTouch = matchMedia("(hover: none) and (pointer: coarse)").matches; // phones and tablets
-let chat = loadChat();
-
-function loadChat() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("chat"));
-    if (Array.isArray(saved?.turns)) return saved;
-  } catch { /* unreadable save: start fresh */ }
-  return { conversationId: null, turns: [] };
-}
+const following = new Set(); // turns being checked right now, so none is checked twice
+let chats = loadChats(); // every chat with at least one message, newest first
+let chat = chats.find((c) => c.id === getOpenId()) ?? newChat(); // the one on screen
 
 // Save first, then draw. A refresh at any moment can pick up from here.
-function update() {
-  localStorage.setItem("chat", JSON.stringify(chat));
+function update(owner = chat) {
+  if (chats.includes(owner)) saveChat(owner);
   draw();
 }
 
@@ -59,18 +55,28 @@ function send(text, photo) {
   if (photo === undefined) photo = takePhoto(); // null means "deliberately no photo"
   const turn = { key: crypto.randomUUID(), prompt, photo, conversationId: chat.conversationId, id: null, view: null, problem: null };
   chat.turns.push(turn);
+  chat.updated = Date.now();
+  chats = [chat, ...chats.filter((c) => c !== chat)];
+  setOpenId(chat.id);
   $("prompt").value = "";
   if (isTouch) $("prompt").blur(); // closes the keyboard, so the progress can be seen
   update();
   // 0 is the very bottom, because the list scrolls in reverse. It then stays there as cards grow.
   document.querySelector("main").scrollTop = 0;
-  follow(turn);
+  follow(turn, chat);
 }
 
 // Sends the turn if fal has not accepted it yet, then checks until it is finished.
-async function follow(turn) {
+// Carries on when another chat is opened, so the image is waiting when you come back.
+async function follow(turn, owner) {
+  if (following.has(turn)) return;
+  following.add(turn);
+  try { await check(turn, owner); } finally { following.delete(turn); }
+}
+
+async function check(turn, owner) {
   let misses = 0;
-  const isCurrent = () => chat.turns.includes(turn);
+  const isCurrent = () => chats.includes(owner) && owner.turns.includes(turn);
   while (isCurrent() && isWorking(turn)) {
     try {
       const { prompt, photo, conversationId, key } = turn;
@@ -80,23 +86,24 @@ async function follow(turn) {
       turn.id = view.id;
       turn.view = view;
       turn.estimateUsd ??= view.estimateUsd;
-      chat.conversationId = view.conversationId;
+      owner.conversationId = view.conversationId;
     } catch (error) {
       if (!isCurrent()) return;
       // Short drops fix themselves. Retrying is safe because the key and body are the same.
       if (error.code !== "uncertain" || ++misses >= 4) turn.problem = { code: error.code, message: error.message };
     }
-    update();
+    update(owner);
     if (isWorking(turn)) await wait(1500);
   }
 }
 
 async function act(action, turn) {
+  const owner = chat; // another chat may be opened while we wait
   if (action === "again") return send(turn.prompt, turn.photo ?? null); // new work, new key
   if (action === "reconnect") {
     turn.problem = null;
-    update();
-    return follow(turn);
+    update(owner);
+    return follow(turn, owner);
   }
   // "stop" and "rewrite" both end the work on fal first.
   try {
@@ -104,12 +111,12 @@ async function act(action, turn) {
   } catch (error) {
     turn.problem = { code: error.code, message: error.message };
   }
-  update();
-  if (action === "rewrite" && !turn.problem) {
+  update(owner);
+  if (action === "rewrite" && !turn.problem && chat === owner) {
     $("prompt").value = turn.prompt;
     restorePhoto(turn.photo);
     $("prompt").focus();
-    if (isWorking(turn)) follow(turn);
+    if (isWorking(turn)) follow(turn, owner);
   }
 }
 
@@ -119,23 +126,81 @@ $("prompt").addEventListener("keydown", (event) => {
 });
 $("prompt").addEventListener("input", fitPrompt);
 // Do not pay for work nobody will see.
-async function stopOpenWork() {
-  const last = chat.turns.at(-1);
+async function stopOpenWork(owner) {
+  const last = owner.turns.at(-1);
   if (last?.id && isOpen(last)) await cancelResponse(last.id).catch(() => {});
 }
 
-function clearChat() {
+function openChat(next) {
   clearPhoto();
-  chat = { conversationId: null, turns: [] };
-  update();
+  chat = next;
+  setOpenId(chat.id);
+  draw();
+  document.querySelector("main").scrollTop = 0;
+  const last = chat.turns.at(-1);
+  if (isWorking(last)) follow(last, chat);
 }
 
-$("new-chat").addEventListener("click", () => { stopOpenWork(); clearChat(); if (!isTouch) $("prompt").focus(); }); // on a phone, focus would open the keyboard over the examples
+function deleteChat(old) {
+  stopOpenWork(old);
+  chats = chats.filter((c) => c !== old);
+  removeChat(old);
+  if (old === chat) openChat(newChat());
+}
+
+function drawChats() {
+  // Another tab may have added, changed or deleted chats.
+  chats = loadChats().map((saved) => {
+    const mine = chats.find((c) => c.id === saved.id);
+    return mine && (mine === chat || mine.updated >= saved.updated) ? mine : saved;
+  });
+  $("chats-note").textContent = chats.length ? CHATS.note : CHATS.empty;
+  $("chat-list").replaceChildren(...chats.map((saved) => {
+    const title = saved.turns[0].prompt;
+    const open = el("button", "chat-open");
+    open.type = "button";
+    if (saved === chat) open.setAttribute("aria-current", "true");
+    const url = saved.turns.flatMap((t) => t.view?.images ?? []).at(-1)?.url;
+    const picture = el(url ? "img" : "i");
+    if (url) {
+      picture.alt = "";
+      picture.loading = "lazy";
+      picture.addEventListener("error", () => picture.replaceWith(el("i"))); // the link has expired
+      picture.src = url;
+    }
+    const words = el("span");
+    const date = new Date(saved.updated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    words.append(el("strong", "", title), el("small", "", date));
+    open.append(picture, words);
+    open.addEventListener("click", () => { $("chats").close(); openChat(saved); });
+    const remove = el("button", "plain square", "×");
+    remove.type = "button";
+    remove.setAttribute("aria-label", `Delete chat: ${title}`);
+    remove.addEventListener("click", () => {
+      if (!confirm(CHATS.remove)) return;
+      deleteChat(saved);
+      drawChats();
+      $("chats-close").focus();
+    });
+    const row = el("li");
+    row.append(open, remove);
+    return row;
+  }));
+}
+
+$("chats-title").textContent = CHATS.title;
+$("open-chats").addEventListener("click", () => { drawChats(); $("chats").showModal(); });
+$("chats-close").addEventListener("click", () => $("chats").close());
+$("chats").addEventListener("click", (event) => { if (event.target === $("chats")) $("chats").close(); }); // outside the panel
+// On a phone, focus would open the keyboard over the examples.
+$("new-chat").addEventListener("click", () => { openChat(newChat()); if (!isTouch) $("prompt").focus(); });
 $("log-out").addEventListener("click", async () => {
+  if (chats.length && !confirm(CHATS.logOut)) return;
   try {
-    await stopOpenWork(); // first, because it needs the login
+    await Promise.all(chats.map(stopOpenWork)); // first, because it needs the login
     await logOut();
-    clearChat(); // the next person on this computer should not see it
+    chats = []; // stops the checks above from saving anything again
+    removeAllChats(); // the next person on this computer should not see it
     location.replace("/login.html");
   } catch {
     $("log-out").textContent = "Couldn’t log out. Retry";
@@ -156,5 +221,9 @@ for (const example of COPY.examples) {
   $("examples").append(card);
 }
 setUpPhotos(draw);
+setUpCamera({ onPhoto: choosePhoto, onChoose: () => $("photo-file").click() });
 draw();
-if (isWorking(chat.turns.at(-1))) follow(chat.turns.at(-1)); // reconnect after a refresh
+for (const saved of chats) { // reconnect after a refresh
+  const last = saved.turns.at(-1);
+  if (isWorking(last)) follow(last, saved);
+}

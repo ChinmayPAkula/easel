@@ -26,11 +26,12 @@ button:active, a:active { opacity: 0.75; }
 @media (hover: hover) {
   .primary:hover:enabled { background: #143427; }
   .plain:hover { background: var(--tint); }
-  .secondary:hover, .example:hover, #attach:hover { border-color: var(--gold); }
+  .secondary:hover, .example:hover, #attach:hover, #open-camera:hover { border-color: var(--gold); }
 }
 
 /* Header */
 header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 3vw, 32px); border-bottom: 1px solid #e6dfcf; background: var(--bar); }
+header > .brand { margin-right: auto; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 24px; font-weight: 600; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 
@@ -85,7 +86,7 @@ textarea:focus-visible { outline: 0; }
 .composer-row { display: flex; align-items: flex-end; gap: 8px; }
 textarea { flex: 1; min-width: 0; min-height: var(--control); max-height: 164px; field-sizing: content; padding: 10px 8px; border: 0; background: transparent; resize: none; font: inherit; line-height: 24px; color: inherit; }
 textarea::placeholder { color: #5f6a63; }
-#attach { background: var(--tint); color: var(--green); }
+#attach, #open-camera { background: var(--tint); color: var(--green); }
 #photo-tray { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.4; }
 #photo-tray img { flex: none; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; background: #e8dfcc; }
 #photo-tray p { flex: 1; min-width: 0; }
@@ -95,6 +96,37 @@ textarea::placeholder { color: #5f6a63; }
 .field-error { display: flex; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fbedea; font-size: 14px; }
 .field-error .icon { width: 20px; height: 20px; color: var(--error); }
 .field-error strong { color: var(--error); }
+
+/* Saved chats: a panel on the left */
+dialog { color: inherit; }
+dialog::backdrop { background: rgba(31, 42, 36, 0.45); }
+#chats { width: min(360px, 88vw); height: 100dvh; max-height: none; margin: 0; padding: 12px; border: 0; background: var(--bar); overscroll-behavior: contain; }
+#chats[open] { display: flex; flex-direction: column; gap: 8px; }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; padding-left: 8px; }
+.dialog-top h2 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600; }
+.dialog-top .square, #chat-list .square, #camera-close { font-size: 22px; }
+#chats-note { padding: 0 8px; font-size: 14px; color: var(--soft); }
+#chat-list { margin: 0; padding: 0; list-style: none; }
+#chat-list li { display: flex; align-items: center; gap: 4px; }
+.chat-open { flex: 1; min-width: 0; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: inherit; text-align: left; }
+.chat-open[aria-current] { border-color: var(--line-strong); background: var(--card); }
+.chat-open img, .chat-open i { flex: none; width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: #e8dfcc; }
+.chat-open span { min-width: 0; }
+.chat-open strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; }
+.chat-open small { font-size: 13px; color: var(--soft); }
+
+/* Camera: fills the screen */
+#camera { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); background: #141a17; color: #fff; }
+#camera[open] { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#camera-close { align-self: flex-end; background: transparent; color: #fff; }
+.camera-view { position: relative; flex: 1; min-height: 0; width: 100%; }
+.camera-view video, .camera-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.camera-view { container-type: size; }
+#camera-frame { position: absolute; inset: 0; margin: auto; width: min(66cqw, 66cqh); aspect-ratio: 1; height: fit-content; border: 3px solid rgba(255, 255, 255, 0.9); border-radius: 24px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+#camera-hint { max-width: 420px; font-size: 15px; text-align: center; }
+.camera-actions { min-height: 72px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+#camera-shutter { width: 72px; height: 72px; border: 5px solid #141a17; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #fff; }
+#camera-shutter:disabled { opacity: 0.4; }
 
 /* Login */
 .login-page { height: auto; min-height: 100dvh; align-items: center; justify-content: center; padding: 24px 16px; }
@@ -108,7 +140,7 @@ textarea::placeholder { color: #5f6a63; }
 
 /* Phones. Last in the file, so these win over the desktop rules above. */
 @media (max-width: 600px) {
-  header { padding: 8px 8px 8px 16px; }
+  header { padding: 8px 8px 8px 4px; gap: 4px; }
   .brand { gap: 8px; font-size: 22px; }
   .header-actions { gap: 0; }
   .header-actions button { padding: 0 12px; }
@@ -130,11 +162,14 @@ textarea::placeholder { color: #5f6a63; }
   .working p { flex: 1; min-width: 0; }
   footer { padding: 6px 10px max(10px, env(safe-area-inset-bottom)); }
   #composer { padding: 6px; border-radius: 20px; }
-  .composer-row { gap: 6px; }
+  /* Two rows: the words get the full width, the buttons sit underneath. */
+  .composer-row { flex-wrap: wrap; gap: 6px; }
+  textarea { order: -1; flex: 1 0 100%; }
+  .composer-row .primary { margin-left: auto; }
   .composer-row .primary { padding: 0 14px; }
 }
 @media (max-width: 350px) {
-  .brand span { font-size: 20px; }
+  header .brand span { display: none; }
   .header-actions button { padding: 0 9px; font-size: 14px; }
 }
 

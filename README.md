@@ -8,7 +8,9 @@ Built on the [fal Agent SDK](https://fal.ai/docs/documentation/agent/sdk).
 
 - **Text to image:** type a request, or click an example, and get an image.
 - **Photo upload:** add one photo and say what to change.
+- **Camera mode:** take the product photo inside the app, with a guide frame and a retake button.
 - **Follow-up changes:** "make the background darker" edits the last image.
+- **Saved chats:** go back to earlier images and carry on. Work in one chat continues while you open another.
 - **Live progress:** shows what fal is really doing, with a Stop button.
 - **Recovery:** refresh, lose connection or get logged out, and the same request carries on without paying twice.
 - **Clear failures:** every error says what happened and offers a next step.
@@ -18,16 +20,14 @@ Built on the [fal Agent SDK](https://fal.ai/docs/documentation/agent/sdk).
 ## Version 2: what comes next, in order
 
 1. **One-click sizes (Post, Story, Listing):** each place an owner posts needs a different shape.
-2. **Camera mode:** a better starting photo, taken inside the app.
-3. **Mobile extras:** share to WhatsApp or Instagram, because that is where owners post.
-4. **Saved chats:** return to last month's images without starting again.
-5. **Answer the agent's questions with buttons:** quicker than editing the request.
-6. **Saved skills:** repeat the same look across every product.
-7. **Several photos at once:** handle a whole product range faster.
-8. **Own accounts with a spending limit each:** private chats, and no one can use up everyone's credit.
-9. **Streaming replies:** updates appear slightly sooner.
-10. **Model choice:** useful to experts, but most owners should not need it.
-11. **Video, audio and 3D:** useful for product clips, but the key has no video models.
+2. **Mobile extras:** share to WhatsApp or Instagram, because that is where owners post.
+3. **Answer the agent's questions with buttons:** quicker than editing the request.
+4. **Saved skills:** repeat the same look across every product.
+5. **Several photos at once:** handle a whole product range faster.
+6. **Own accounts with a spending limit each:** private chats, and no one can use up everyone's credit.
+7. **Streaming replies:** updates appear slightly sooner.
+8. **Model choice:** useful to experts, but most owners should not need it.
+9. **Video, audio and 3D:** useful for product clips, but the key has no video models.
 
 ## Run it
 
@@ -92,6 +92,8 @@ browser  ->  our server  ->  fal agent  ->  image model
 | `src/errors.js` | Turns errors into plain words |
 | `public/main.js` | Chat state, saving and reconnecting |
 | `public/cards.js` | Message, image and error cards |
+| `public/chats.js` | Saving chats in the browser |
+| `public/camera.js` | Taking a photo inside the app |
 | `public/photo.js` | Choosing, shrinking and uploading a photo |
 
 ### Models and cost
@@ -108,5 +110,6 @@ Limits: $0.10 per image (no readable price means no image), 3 images per message
 
 - The app picks the model from words in the request ("poster", "20%", "three", "next to"), so an unusual request can get the wrong one.
 - fal's image links are public to anyone who has them. Uploaded photos are set to delete after 7 days.
-- The chat is saved in one browser and is cleared when you log out.
+- Chats are saved in one browser, up to 100, and are removed when you log out. They do not follow you to another device.
+- The camera needs HTTPS (or localhost) and the user's permission.
 - The daily limit resets if the server restarts.
