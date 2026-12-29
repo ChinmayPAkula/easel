@@ -2,6 +2,8 @@
 
 A chat app for small business owners who sell physical products. Describe a poster or product photo, or upload a photo from your phone, then ask for changes until it is right.
 
+**Live app:** https://easel-e3vu.onrender.com (you need the shared login)
+
 Built on the [fal Agent SDK](https://fal.ai/docs/documentation/agent/sdk).
 
 ## Version 1: what is live now
@@ -59,6 +61,12 @@ npm run fake
 ```
 
 Open http://localhost:3001 and log in with `demo` / `demo`. fal is simulated, so every image is a placeholder. Prompts such as `run fails`, `ask me`, `wrong model` and `no credit` show how failures are handled.
+
+### Put it online (Render)
+
+Create a Web Service from this repo with build command `npm ci` and start command `node src/server.js`. Add `FAL_KEY`, `LOGIN_ID` and `LOGIN_PASSWORD` as environment variables. Do not set `PORT`.
+
+The free plan sleeps after about 15 minutes, so a monitor opens `/login.html` every 5 minutes. That uses no fal credit.
 
 ### Tests
 

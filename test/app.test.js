@@ -113,6 +113,19 @@ test("too many wrong passwords are blocked", async () => {
   assert.equal((await guess()).status, 429);
 });
 
+test("on Render, one visitor's wrong passwords do not lock out another", async () => {
+  const login = (address, password) => fetch(base() + "/api/login", {
+    method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": address }, body: JSON.stringify({ id: "shop", password }),
+  }).then((res) => res.status);
+  assert.equal(await login("203.0.113.9", "right-password"), 429); // not on Render: the header is ignored
+  process.env.RENDER = "true";
+  try {
+    for (let i = 0; i < 10; i++) await login("203.0.113.1", "guess");
+    assert.equal(await login("203.0.113.1", "right-password"), 429);
+    assert.equal(await login("203.0.113.2", "right-password"), 200);
+  } finally { delete process.env.RENDER; }
+});
+
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
 async function sendPhoto(bytes, as = cookie, type = "image/jpeg") {
   const res = await fetch(base() + "/api/photos", { method: "POST", headers: { Cookie: as, "Content-Type": type }, body: bytes });

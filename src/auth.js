@@ -21,8 +21,9 @@ export function createAuth({ id, password }) {
 
   function logIn(req, res) {
     const now = Date.now();
+    const visitor = addressOf(req);
     for (const [address, f] of fails) if (f.until < now) fails.delete(address);
-    const record = fails.get(req.ip) ?? { count: 0, until: now + FAIL_WINDOW_MS };
+    const record = fails.get(visitor) ?? { count: 0, until: now + FAIL_WINDOW_MS };
     if (record.count >= MAX_FAILS) {
       return res.status(429).json({ code: "wait", error: "Too many tries. Wait 15 minutes, then try again." });
     }
@@ -31,10 +32,10 @@ export function createAuth({ id, password }) {
     const passwordOk = same(req.body?.password, password);
     if (!idOk || !passwordOk) {
       record.count++;
-      fails.set(req.ip, record);
+      fails.set(visitor, record);
       return res.status(401).json({ code: "wrong", error: "Check both and try again." });
     }
-    fails.delete(req.ip);
+    fails.delete(visitor);
     const expires = String(now + SESSION_MS);
     res.cookie(COOKIE, `${expires}.${sign(expires)}`, { ...cookieOptions(req), maxAge: SESSION_MS });
     res.json({ ok: true });
@@ -56,6 +57,10 @@ export function createAuth({ id, password }) {
 
   return { signPhoto, isOurPhoto, isLoggedIn, logIn, logOut, requireLogin };
 }
+
+// Render sits behind Cloudflare, so req.ip can be a proxy shared by many visitors. Without this,
+// one person's wrong passwords could lock everyone out. Only trusted on Render: elsewhere it can be faked.
+const addressOf = (req) => (process.env.RENDER && req.get("cf-connecting-ip")) || req.ip;
 
 // httpOnly: page scripts cannot read it. strict: other websites cannot use it.
 const cookieOptions = (req) => ({ httpOnly: true, sameSite: "strict", secure: req.secure, path: "/" });

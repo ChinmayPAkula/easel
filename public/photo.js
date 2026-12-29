@@ -54,8 +54,10 @@ async function upload(mine) {
   try {
     mine.link = await uploadPhoto(mine.jpeg);
     mine.status = "ready";
-  } catch {
+  } catch (error) {
     mine.status = "failed";
+    // The "uncertain" words are about images, not uploads, so keep the plain message for that one.
+    mine.reason = error.code === "uncertain" ? "" : error.message;
   }
   if (photo === mine) draw();
 }
@@ -83,7 +85,7 @@ function draw(error) {
     if ($("photo-preview").src !== photo.preview) $("photo-preview").src = photo.preview;
     $("photo-tray").querySelector(".spinner").hidden = photo.status !== "uploading";
     $("photo-name").textContent = photo.name;
-    $("photo-status").textContent = PHOTO[photo.status];
+    $("photo-status").textContent = (photo.status === "failed" && photo.reason) || PHOTO[photo.status];
     $("photo-retry").hidden = photo.status !== "failed";
   }
   changed();

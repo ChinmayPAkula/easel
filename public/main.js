@@ -172,7 +172,7 @@ function drawChats() {
     const date = new Date(saved.updated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
     words.append(el("strong", "", title), el("small", "", date));
     open.append(picture, words);
-    open.addEventListener("click", () => { $("chats").close(); openChat(saved); });
+    open.addEventListener("click", () => { $("chats").close(); if (saved !== chat) openChat(saved); });
     const remove = el("button", "plain square", "×");
     remove.type = "button";
     remove.setAttribute("aria-label", `Delete chat: ${title}`);
