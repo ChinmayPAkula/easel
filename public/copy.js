@@ -6,6 +6,8 @@ export const HOME = {
   subtitle: "Easel is for small business owners who sell physical products. Add a photo, say what you want in plain words, and ask for changes until it is right.",
   start: "Log in to start",
   request: "Put this on a clean cream background",
+  answer: "Here it is on a clean cream background.",
+  typeHere: "Ask for a change",
   result: "Example illustration",
   usesTitle: "What you can make",
   uses: [
