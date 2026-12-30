@@ -33,6 +33,7 @@ button:active, a:active { opacity: 0.75; }
 header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 3vw, 32px); border-bottom: 1px solid #e6dfcf; background: var(--bar); }
 header > .brand { margin-right: auto; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 24px; font-weight: 600; }
+a.brand { min-width: var(--control); min-height: var(--control); color: inherit; text-decoration: none; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 
 /* Empty chat */
@@ -138,7 +139,6 @@ dialog::backdrop { background: rgba(31, 42, 36, 0.45); }
 #login input { height: var(--control); margin-bottom: 16px; padding: 0 14px; border: 1px solid #8f8770; border-radius: var(--control-radius); background: var(--card); font: inherit; color: inherit; }
 #login .primary { margin-top: 4px; }
 
-.login-card .brand { min-height: var(--control); color: inherit; text-decoration: none; }
 
 /* Home page. It reuses the chat's bubble and image card. */
 .home-page { height: auto; min-height: 100dvh; }

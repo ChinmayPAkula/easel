@@ -7,7 +7,7 @@
   <title>Easel</title>
   <link rel="icon" href="/logo.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=2">
 </head>
 <body>
   <!-- Icons, reused by name from here and from cards.js -->
@@ -22,7 +22,7 @@
 
   <header>
     <button id="open-chats" class="plain square" type="button" aria-label="Your chats"><svg class="icon" aria-hidden="true"><use href="#icon-chats"/></svg></button>
-    <div class="brand"><img src="/logo.svg" width="28" height="28" alt=""><span>Easel</span></div>
+    <a id="logo" class="brand" href="/" aria-label="Easel: new chat"><img src="/logo.svg" width="28" height="28" alt=""><span>Easel</span></a>
     <div class="header-actions">
       <button id="new-chat" class="secondary" type="button">New chat</button>
       <button id="log-out" class="plain" type="button">Log out</button>

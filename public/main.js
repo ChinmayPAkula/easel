@@ -193,7 +193,9 @@ $("open-chats").addEventListener("click", () => { drawChats(); $("chats").showMo
 $("chats-close").addEventListener("click", () => $("chats").close());
 $("chats").addEventListener("click", (event) => { if (event.target === $("chats")) $("chats").close(); }); // outside the panel
 // On a phone, focus would open the keyboard over the examples.
-$("new-chat").addEventListener("click", () => { openChat(newChat()); if (!isTouch) $("prompt").focus(); });
+function startNewChat() { openChat(newChat()); if (!isTouch) $("prompt").focus(); }
+$("new-chat").addEventListener("click", startNewChat);
+$("logo").addEventListener("click", (event) => { event.preventDefault(); startNewChat(); });
 $("log-out").addEventListener("click", async () => {
   if (chats.length && !confirm(CHATS.logOut)) return;
   try {
@@ -223,6 +225,10 @@ for (const example of COPY.examples) {
 setUpPhotos(draw);
 setUpCamera({ onPhoto: choosePhoto, onChoose: () => $("photo-file").click() });
 draw();
+if (location.hash === "#new") { // the logo on the home and login pages leads here
+  history.replaceState(null, "", "/"); // so a refresh keeps the chat you are in
+  startNewChat();
+}
 for (const saved of chats) { // reconnect after a refresh
   const last = saved.turns.at(-1);
   if (isWorking(last)) follow(last, saved);
