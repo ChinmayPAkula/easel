@@ -28,6 +28,8 @@ test("nothing works without logging in", async () => {
   assert.equal(fake.log.created, 0);
   const page = await (await fetch(base() + "/")).text(); // visitors get the home page, not the chat
   assert.match(page, /home-page/);
+  assert.equal((await fetch(base() + "/")).headers.get("cache-control"), "no-store");
+  assert.equal((await fetch(base() + "/style.css")).headers.get("cache-control"), "no-cache"); // updates show at once
   assert.doesNotMatch(page, /id="composer"/);
 });
 

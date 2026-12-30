@@ -23,6 +23,8 @@ export function createApp(getFal, login) {
     return ++today[what] <= DAILY_LIMIT;
   }
 
+  // Browsers must ask for changes each time, so an update never mixes old and new files.
+  app.use((req, res, next) => { res.set("Cache-Control", "no-cache"); next(); });
   app.get(["/", "/index.html"], (req, res, next) => {
     res.set("Cache-Control", "no-store"); // so Back after logging out does not show the chat
     auth.isLoggedIn(req) ? next() : res.sendFile("home.html", { root: PUBLIC, cacheControl: false });
