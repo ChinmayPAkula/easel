@@ -4,7 +4,7 @@ export const HOME = {
   logIn: "Log in",
   title: "Turn a phone photo into a picture you’re proud to post",
   subtitle: "For small business owners who sell physical products. Add a photo, say what you want in plain words, and ask for changes until it is right.",
-  start: "Log in to start",
+  start: "Start now",
   request: "Put this on a clean cream background",
   answer: "Here it is on a clean cream background.",
   typeHere: "Ask for a change",
