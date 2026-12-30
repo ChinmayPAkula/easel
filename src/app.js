@@ -25,7 +25,7 @@ export function createApp(getFal, login) {
 
   app.get(["/", "/index.html"], (req, res, next) => {
     res.set("Cache-Control", "no-store"); // so Back after logging out does not show the chat
-    auth.isLoggedIn(req) ? next() : res.redirect("/login.html");
+    auth.isLoggedIn(req) ? next() : res.sendFile("home.html", { root: PUBLIC, cacheControl: false });
   });
   app.use(express.static(PUBLIC, { cacheControl: false }));
   app.use("/api", express.json({ limit: "20kb" }));

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf9f3">
+  <meta name="description" content="Product photos and posters for small businesses.">
+  <title>Easel: product photos and posters for small businesses</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<!-- The words come from HOME in copy.js: data-copy says which one goes where. -->
+<body class="home-page">
+  <!-- The product, drawn once and used in both pictures below -->
+  <svg hidden>
+    <symbol id="jar" viewBox="0 0 80 110">
+      <rect x="12" y="4" width="56" height="20" rx="5" fill="#1f4d3a"/>
+      <rect x="6" y="22" width="68" height="84" rx="12" fill="#a8813c"/>
+      <rect x="13" y="29" width="6" height="68" rx="3" fill="#e0bd78" opacity="0.7"/>
+      <rect x="6" y="48" width="68" height="36" fill="#fffdf8"/>
+      <path d="M40 54c9 6 9 16 0 23c-9-7-9-17 0-23z" fill="#1f4d3a"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="brand"><img src="/logo.svg" width="32" height="32" alt=""><span>Easel</span></div>
+    <a class="primary" href="/login.html" data-copy="logIn"></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-words">
+        <h1 data-copy="title"></h1>
+        <p data-copy="subtitle"></p>
+        <a class="primary" href="/login.html" data-copy="start"></a>
+      </div>
+      <div class="hero-demo">
+        <div class="mine">
+          <svg viewBox="0 0 180 120" aria-hidden="true">
+            <rect width="180" height="120" fill="#8d8674"/>
+            <rect x="14" y="0" width="46" height="52" fill="#a9a28f"/>
+            <rect y="82" width="180" height="38" fill="#6b5a42"/>
+            <rect x="126" y="54" width="34" height="38" rx="4" fill="#3d6e8f"/>
+            <rect x="8" y="84" width="48" height="10" rx="2" fill="#b4546a" transform="rotate(-6 32 89)"/>
+            <use href="#jar" x="66" y="32" width="50" height="69" transform="rotate(4 91 66)"/>
+            <rect width="180" height="120" fill="#1f2a24" opacity="0.22"/>
+          </svg>
+          <p data-copy="request"></p>
+        </div>
+        <div class="image">
+          <svg viewBox="0 26 360 186" aria-hidden="true">
+            <defs><linearGradient id="daylight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#e8dcc0"/></linearGradient></defs>
+            <rect width="360" height="230" fill="url(#daylight)"/>
+            <path d="M0 172h360v58H0z" fill="#e3d5b5"/>
+            <path d="M60 0h70L10 172H0V86z" fill="#fff" opacity="0.5"/>
+            <ellipse cx="200" cy="194" rx="76" ry="9" fill="#76571f" opacity="0.22"/>
+            <use href="#jar" x="126" y="46" width="108" height="150"/>
+          </svg>
+          <p data-copy="result"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="uses">
+      <h2 data-copy="usesTitle"></h2>
+      <ul id="uses"></ul>
+    </section>
+  </main>
+  <script type="module" src="/home.js"></script>
+</body>
+</html>

@@ -98,6 +98,7 @@ browser  ->  our server  ->  fal agent  ->  image model
 | `src/photos.js` | Sends uploaded photos to fal |
 | `src/view.js` | Turns fal's response into what the page needs |
 | `src/errors.js` | Turns errors into plain words |
+| `public/home.html`, `public/home.js` | Home page for visitors who are not logged in |
 | `public/main.js` | Chat state, saving and reconnecting |
 | `public/cards.js` | Message, image and error cards |
 | `public/chats.js` | Saving chats in the browser |

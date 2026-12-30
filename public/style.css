@@ -138,9 +138,36 @@ dialog::backdrop { background: rgba(31, 42, 36, 0.45); }
 #login input { height: var(--control); margin-bottom: 16px; padding: 0 14px; border: 1px solid #8f8770; border-radius: var(--control-radius); background: var(--card); font: inherit; color: inherit; }
 #login .primary { margin-top: 4px; }
 
+.login-card .brand { min-height: var(--control); color: inherit; text-decoration: none; }
+
+/* Home page. It reuses the chat's bubble and image card. */
+.home-page { height: auto; min-height: 100dvh; }
+.home-page header .brand { font-size: 26px; }
+.home-page main { width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 24px; gap: 32px; overflow: visible; justify-content: center; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; }
+.hero-words { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.hero h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.12; }
+.hero-words p { max-width: 460px; font-size: 17px; line-height: 1.5; color: var(--soft); }
+.hero-demo { width: 100%; max-width: 420px; justify-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.hero-demo svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.hero-demo .mine { width: 212px; padding: 8px; white-space: normal; font-size: 15px; }
+.hero-demo .mine p { padding: 8px 6px 4px; }
+.uses h2 { margin: 0 0 16px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.uses ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.uses li { padding-left: 14px; border-left: 4px solid; font-size: 15px; color: var(--soft); }
+.uses strong { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 600; color: var(--ink); }
+@media (hover: hover) { a.primary:hover { background: #143427; } }
+@media (max-width: 760px) {
+  .home-page main { padding: 32px 16px; gap: 40px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+  .hero-demo { justify-self: start; }
+  .uses ul { grid-template-columns: 1fr; gap: 16px; }
+}
+
 /* Phones. Last in the file, so these win over the desktop rules above. */
 @media (max-width: 600px) {
   header { padding: 8px 8px 8px 4px; gap: 4px; }
+  .home-page header { padding: 8px 16px; }
   .brand { gap: 8px; font-size: 22px; }
   .header-actions { gap: 0; }
   .header-actions button { padding: 0 12px; }
@@ -169,7 +196,7 @@ dialog::backdrop { background: rgba(31, 42, 36, 0.45); }
   .composer-row .primary { padding: 0 14px; }
 }
 @media (max-width: 350px) {
-  header .brand span { display: none; }
+  header:has(#new-chat) .brand span { display: none; } /* only the chat page is short of room */
   .header-actions button { padding: 0 9px; font-size: 14px; }
 }
 

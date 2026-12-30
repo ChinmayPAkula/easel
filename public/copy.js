@@ -1,4 +1,20 @@
 // All the words on the page. Edit freely, but keep the names on the left.
+// The home page, shown to visitors who are not logged in.
+export const HOME = {
+  logIn: "Log in",
+  title: "Turn a phone photo into a picture you’re proud to post",
+  subtitle: "Easel is for small business owners who sell physical products. Add a photo, say what you want in plain words, and ask for changes until it is right.",
+  start: "Log in to start",
+  request: "Put this on a clean cream background",
+  result: "Example illustration",
+  usesTitle: "What you can make",
+  uses: [
+    { title: "Listing photos", colour: "#a8813c", text: "Swap a messy background for a clean one." },
+    { title: "Offer posters", colour: "#b4546a", text: "Announce a sale, a new arrival or a weekend special." },
+    { title: "New product scenes", colour: "#3d6e8f", text: "No photo yet? Describe the picture you need." },
+  ],
+};
+
 export const COPY = {
   title: "What shall we make for your business?",
   subtitle: "Describe a poster or product photo, then ask for changes until it is right.",

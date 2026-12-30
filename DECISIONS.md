@@ -81,3 +81,8 @@ Claude picked these so building could continue, except where marked as approved 
 - **Switching chats does not stop the work:** the image is now saved for later, so it is no longer "work nobody will see". Deleting a chat does stop it.
 - **Camera:** the frame is only a guide; the whole picture is kept. If the camera is blocked, the user can choose a photo instead.
 - **Gave up:** seeing the same chats on a phone and a laptop.
+
+# Home page (31 Dec 2026)
+- **Choice:** visitors who are not logged in see a home page with the use case and a Log in button, asked for by Chinmayy because opening on the login form looked bland. Claude picked the layout and words.
+- **Same look:** it reuses the app's fonts, colours, buttons, chat bubble and image card.
+- **Drawn example, not a real result:** it cost no credit, and it is labelled as an illustration.

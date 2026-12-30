@@ -26,8 +26,9 @@ test("nothing works without logging in", async () => {
   assert.equal((await api("/api/responses/resp_1")).status, 401);
   assert.equal((await api("/api/responses/resp_1/cancel", {})).status, 401);
   assert.equal(fake.log.created, 0);
-  const page = await fetch(base() + "/", { redirect: "manual" });
-  assert.equal(page.headers.get("location"), "/login.html");
+  const page = await (await fetch(base() + "/")).text(); // visitors get the home page, not the chat
+  assert.match(page, /home-page/);
+  assert.doesNotMatch(page, /id="composer"/);
 });
 
 test("wrong or forged logins fail, the right one works", async () => {
