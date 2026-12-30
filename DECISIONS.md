@@ -85,4 +85,4 @@ Claude picked these so building could continue, except where marked as approved 
 # Home page (31 Dec 2026)
 - **Choice:** visitors who are not logged in see a home page with the use case and a Log in button, asked for by Chinmayy because opening on the login form looked bland. Claude picked the layout and words.
 - **Same look:** it reuses the app's fonts, colours, buttons, chat bubble and image card.
-- **Drawn example, not a real result:** it cost no credit, and it is labelled as an illustration.
+- **Drawn example, not a real result:** it cost no credit. It is clearly a drawing, and Chinmayy removed the "Example illustration" label.

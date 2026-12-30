@@ -3,12 +3,11 @@
 export const HOME = {
   logIn: "Log in",
   title: "Turn a phone photo into a picture you’re proud to post",
-  subtitle: "Easel is for small business owners who sell physical products. Add a photo, say what you want in plain words, and ask for changes until it is right.",
+  subtitle: "For small business owners who sell physical products. Add a photo, say what you want in plain words, and ask for changes until it is right.",
   start: "Log in to start",
   request: "Put this on a clean cream background",
   answer: "Here it is on a clean cream background.",
   typeHere: "Ask for a change",
-  result: "Example illustration",
   usesTitle: "What you can make",
   uses: [
     { title: "Listing photos", colour: "#a8813c", text: "Swap a messy background for a clean one." },
